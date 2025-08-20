@@ -226,7 +226,7 @@ fun main() {
                 print("Ingrese identificacion del paciente: ")
                 val idPaciente = sc.nextLine()
 
-                val asignado = gestion.asignarPacienteAMedico(idMedico, idPaciente)
+                val asignado = gestion.asignarPaciente(idMedico, idPaciente)
                 if (!asignado) {
                     println("No se pudo asignar el paciente al medico.")
                 }

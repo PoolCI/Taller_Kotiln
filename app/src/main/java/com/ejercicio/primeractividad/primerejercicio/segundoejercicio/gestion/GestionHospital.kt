@@ -45,7 +45,7 @@ class GestionHospital {
         return hospital.medicos.removeIf { it.identificacion == id }
     }
 
-    fun asignarPacienteAMedico(idMedico: String, idPaciente: String): Boolean {
+    fun asignarPaciente(idMedico: String, idPaciente: String): Boolean {
         val medico = hospital.medicos.find { it.identificacion == idMedico }
         val paciente = hospital.pacientes.find { it.identificacion == idPaciente }
 
