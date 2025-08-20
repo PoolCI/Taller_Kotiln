@@ -45,6 +45,41 @@ class GestionHospital {
         return hospital.medicos.removeIf { it.identificacion == id }
     }
 
+    fun asignarPacienteAMedico(idMedico: String, idPaciente: String): Boolean {
+        val medico = hospital.medicos.find { it.identificacion == idMedico }
+        val paciente = hospital.pacientes.find { it.identificacion == idPaciente }
+
+        return if (medico != null && paciente != null) {
+            if (medico.pacientesAsignados.any { it.identificacion == idPaciente }) {
+                println("El paciente ya está asignado a este medico.")
+                false
+            } else {
+                medico.pacientesAsignados.add(paciente)
+                println("Paciente ${paciente.nombreCompleto} asignado al médico ${medico.nombreCompleto}.")
+                true
+            }
+        } else {
+            println("Medico o paciente no encontrado.")
+            false
+        }
+    }
+
+    fun listarPacientesDeMedico(idMedico: String) {
+        val medico = hospital.medicos.find { it.identificacion == idMedico }
+        if (medico != null) {
+            println("\nPacientes de ${medico.nombreCompleto}:")
+            if (medico.pacientesAsignados.isEmpty()) {
+                println("No tiene pacientes asignados.")
+            } else {
+                medico.pacientesAsignados.forEach {
+                    println("${it.identificacion} - ${it.nombreCompleto} - ${it.telefono}")
+                }
+            }
+        } else {
+            println("Medico no encontrado.")
+        }
+    }
+
     // --- CRUD PACIENTES ---
     fun agregarPaciente(paciente: Paciente) {
 

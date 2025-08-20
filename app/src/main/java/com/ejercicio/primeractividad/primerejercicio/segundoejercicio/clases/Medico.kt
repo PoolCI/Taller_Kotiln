@@ -5,6 +5,7 @@ class Medico : Persona {
     var especialidad: String
     var anioIngreso: Int
     var salario: Double
+
     val pacientesAsignados: MutableList<Paciente> = mutableListOf()
 
     constructor(nombreCompleto: String, identificacion: String, genero: String, email: String,

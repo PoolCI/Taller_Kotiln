@@ -33,6 +33,8 @@ fun main() {
         println("11. Ver porcentaje de pacientes por genero")
         println("12. Ver cantidad de medicos por especialidad")
         println("13. Medico con mas antigüedad")
+        println("14. Asignar paciente a medico")
+        println("15. Listar pacientes de un medico")
         println("0. Salir")
         print("Seleccione una opcion: ")
 
@@ -163,13 +165,13 @@ fun main() {
                 if (paciente != null) {
                     println("Ingrese nuevo nombre:")
                     val nombre = sc.nextLine().ifBlank { paciente.nombreCompleto }
-                    println("Ingrese nuevo género:")
+                    println("Ingrese nuevo genero:")
                     val genero = sc.nextLine().ifBlank { paciente.genero }
                     println("Ingrese nuevo email:")
                     val email = sc.nextLine().ifBlank { paciente.email }
-                    println("Ingrese nuevo teléfono:")
+                    println("Ingrese nuevo telefono:")
                     val telefono = sc.nextLine().ifBlank { paciente.telefono }
-                    println("Ingrese nueva dirección:")
+                    println("Ingrese nueva direccion:")
                     val direccion = paciente.direccion
 
                     val pacienteActualizado = Paciente(nombre, id, genero, email, telefono, direccion)
@@ -211,10 +213,31 @@ fun main() {
             13 -> {
                 val masAntiguo = gestion.medicoMasAntiguo()
                 if (masAntiguo != null) {
-                    println("\nMedico más antiguo: ${masAntiguo.nombreCompleto} - ${masAntiguo.especialidad} (${masAntiguo.anioIngreso})")
+                    println("\nMedico mas antiguo: ${masAntiguo.nombreCompleto} - ${masAntiguo.especialidad} (${masAntiguo.anioIngreso})")
                 } else {
                     println("No hay medicos registrados.")
                 }
+            }
+
+            14 -> {
+                println("\n--- Asignar Paciente a Médico ---")
+                print("Ingrese identificacion del medico: ")
+                val idMedico = sc.nextLine()
+                print("Ingrese identificacion del paciente: ")
+                val idPaciente = sc.nextLine()
+
+                val asignado = gestion.asignarPacienteAMedico(idMedico, idPaciente)
+                if (!asignado) {
+                    println("No se pudo asignar el paciente al medico.")
+                }
+            }
+
+            15 -> {
+                println("\n--- Listar pacientes de un médico ---")
+                print("Ingrese identificación del medico: ")
+                val idMedico = sc.nextLine()
+                gestion.listarPacientesDeMedico(idMedico)
+
             }
 
             0 -> println("Saliendo del sistema...")
